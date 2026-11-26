@@ -2,15 +2,13 @@
 
 namespace Kanboard\Model;
 
-use Kanboard\Core\Base;
-
 /**
  * Project Daily Stats
  *
  * @package  Kanboard\Model
  * @author   Frederic Guillot
  */
-class ProjectDailyStatsModel extends Base
+class ProjectDailyStatsModel extends ProjectDailyMetricModel
 {
     /**
      * SQL table name
@@ -29,22 +27,25 @@ class ProjectDailyStatsModel extends Base
      */
     public function updateTotals($project_id, $date)
     {
-        $this->db->startTransaction();
+        return $this->updateProjectMetrics($project_id, function ($connection) use ($project_id, $date) {
+            $lead_cycle_time = $this->averageLeadCycleTimeAnalytic->build($project_id);
+            $values = array(
+                'day' => $date,
+                'project_id' => $project_id,
+                'avg_lead_time' => $lead_cycle_time['avg_lead_time'],
+                'avg_cycle_time' => $lead_cycle_time['avg_cycle_time'],
+            );
 
-        $lead_cycle_time = $this->averageLeadCycleTimeAnalytic->build($project_id);
+            if ($connection === null) {
+                $this->db->table(self::TABLE)->eq('day', $date)->eq('project_id', $project_id)->remove();
+                $this->db->table(self::TABLE)->insert($values);
+                return;
+            }
 
-        $this->db->table(self::TABLE)->eq('day', $date)->eq('project_id', $project_id)->remove();
-
-        $this->db->table(self::TABLE)->insert(array(
-            'day' => $date,
-            'project_id' => $project_id,
-            'avg_lead_time' => $lead_cycle_time['avg_lead_time'],
-            'avg_cycle_time' => $lead_cycle_time['avg_cycle_time'],
-        ));
-
-        $this->db->closeTransaction();
-
-        return true;
+            $upsert = $connection->prepare('INSERT INTO project_daily_stats (day, project_id, avg_lead_time, avg_cycle_time)
+                VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE avg_lead_time = VALUES(avg_lead_time), avg_cycle_time = VALUES(avg_cycle_time)');
+            $upsert->execute(array_values($values));
+        });
     }
 
     /**

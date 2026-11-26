@@ -511,13 +511,14 @@
       "command": null,
       "expectedResult": "Flujo autorizado, exclusiones correctas, recuperación demostrada",
       "verificationType": "integration",
-      "status": "blocked",
-      "observedResult": "PHP 8.5.12 y MariaDB 11.8.9-MariaDB-log: 36 tests/203 aserciones, migración plugin 4→6, concurrencia HTTP/roles/CSV, ZIP y restauración de base/archivos pasan localmente. Hosting real pendiente.",
+      "status": "validated",
+      "observedResult": "Staging Hostinger PHP 8.5.13/MariaDB 11.8.9. Paquete verificado por hashes, restauración de base y archivos sintéticos, login/MFA/API en CGI y reglas HTTPS comprobadas.",
       "evidence": [
         "harness/evidence/2026-11-12-f012-preparacion.md",
-        "harness/evidence/2026-11-13-f012-compatibilidad.md"
+        "harness/evidence/2026-11-13-f012-compatibilidad.md",
+        "harness/evidence/2026-11-26-f012-release-staging.md"
       ],
-      "limitations": "Ensayo local Windows/CLI/servidor PHP integrado; faltan PHP/SAPI/extensiones efectivos, reglas del servidor y recuperación en staging de Hostinger. Sin despliegue ni revisión independiente."
+      "limitations": "Restauración y recorridos con datos sintéticos. Producción requiere otro destino. Sin revisión independiente."
     },
     {
       "id": "TC-F-012-02",
@@ -536,13 +537,14 @@
       "command": null,
       "expectedResult": "Compatibilidad y restauración completas",
       "verificationType": "integration",
-      "status": "blocked",
-      "observedResult": "PHP 8.5.12 y MariaDB 11.8.9-MariaDB-log: 36 tests/203 aserciones, migración plugin 4→6, concurrencia HTTP/roles/CSV, ZIP y restauración de base/archivos pasan localmente. Hosting real pendiente.",
+      "status": "validated",
+      "observedResult": "La migración plugin 4→6 se comprobó localmente con MariaDB, concurrencia y ACL. Para el parche de staging se comprobó que el esquema no cambia y que los ZIP nuevo y de reversión ejecutan login/MFA/API con el mismo esquema restaurado.",
       "evidence": [
         "harness/evidence/2026-11-12-f012-preparacion.md",
-        "harness/evidence/2026-11-13-f012-compatibilidad.md"
+        "harness/evidence/2026-11-13-f012-compatibilidad.md",
+        "harness/evidence/2026-11-26-f012-release-staging.md"
       ],
-      "limitations": "Ensayo local Windows/CLI/servidor PHP integrado; faltan PHP/SAPI/extensiones efectivos, reglas del servidor y recuperación en staging de Hostinger. Sin despliegue ni revisión independiente."
+      "limitations": "La reversión del parche se ensayó en privado con datos sintéticos. No hubo nuevo cambio upstream ni de esquema. Sin revisión independiente."
     },
     {
       "id": "TC-F-013-01",

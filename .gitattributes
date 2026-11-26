@@ -6,6 +6,7 @@ app/constants.php export-subst
 .gitignore export-ignore
 .dockerignore export-ignore
 .php-cs-fixer.php export-ignore
+/clear export-ignore
 AGENTS.md export-ignore
 harness export-ignore
 .runtime export-ignore

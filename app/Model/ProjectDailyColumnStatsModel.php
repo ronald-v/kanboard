@@ -2,15 +2,13 @@
 
 namespace Kanboard\Model;
 
-use Kanboard\Core\Base;
-
 /**
  * Project Daily Column Stats
  *
  * @package  Kanboard\Model
  * @author   Frederic Guillot
  */
-class ProjectDailyColumnStatsModel extends Base
+class ProjectDailyColumnStatsModel extends ProjectDailyMetricModel
 {
     /**
      * SQL table name
@@ -32,22 +30,35 @@ class ProjectDailyColumnStatsModel extends Base
      */
     public function updateTotals($project_id, $date)
     {
-        $this->db->startTransaction();
-        $this->db->table(self::TABLE)->eq('project_id', $project_id)->eq('day', $date)->remove();
+        return $this->updateProjectMetrics($project_id, function ($connection) use ($project_id, $date) {
+            $statistics = $this->getStatsByColumns($project_id);
+            $rows = $this->db->table(self::TABLE)->eq('project_id', $project_id)->eq('day', $date);
+            if ($connection === null) {
+                $rows->remove();
+                foreach ($statistics as $column_id => $column) {
+                    $this->db->table(self::TABLE)->insert(array(
+                        'day' => $date, 'project_id' => $project_id, 'column_id' => $column_id,
+                        'total' => $column['total'], 'score' => $column['score'],
+                    ));
+                }
+                return;
+            }
 
-        foreach ($this->getStatsByColumns($project_id) as $column_id => $column) {
-            $this->db->table(self::TABLE)->insert(array(
-                'day' => $date,
-                'project_id' => $project_id,
-                'column_id' => $column_id,
-                'total' => $column['total'],
-                'score' => $column['score'],
-            ));
-        }
+            // Range deletes lock gaps in the daily index, even across different projects.
+            // Update by unique key and remove only rows for columns no longer counted.
+            $stale = array_diff($rows->asc('column_id')->findAllByColumn('column_id'), array_keys($statistics));
+            $delete = $connection->prepare('DELETE FROM project_daily_column_stats WHERE day = ? AND project_id = ? AND column_id = ?');
+            foreach ($stale as $column_id) {
+                $delete->execute(array($date, $project_id, $column_id));
+            }
 
-        $this->db->closeTransaction();
-
-        return true;
+            ksort($statistics, SORT_NUMERIC);
+            $upsert = $connection->prepare('INSERT INTO project_daily_column_stats (day, project_id, column_id, total, score)
+                VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE total = VALUES(total), score = VALUES(score)');
+            foreach ($statistics as $column_id => $column) {
+                $upsert->execute(array($date, $project_id, $column_id, $column['total'], $column['score']));
+            }
+        });
     }
 
     /**

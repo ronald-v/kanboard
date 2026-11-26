@@ -2,6 +2,9 @@
 
 namespace Kanboard\Job;
 
+use Kanboard\Model\ProjectDailyMetricModel;
+use PDOException;
+
 /**
  * Class ProjectMetricJob
  *
@@ -34,7 +37,16 @@ class ProjectMetricJob extends BaseJob
         $this->logger->debug(__METHOD__.' Run project metrics calculation');
         $now = date('Y-m-d');
 
-        $this->projectDailyColumnStatsModel->updateTotals($projectId, $now);
-        $this->projectDailyStatsModel->updateTotals($projectId, $now);
+        $inTransaction = $this->db->getConnection()->inTransaction();
+        try {
+            $this->projectDailyColumnStatsModel->updateTotals($projectId, $now);
+            $this->projectDailyStatsModel->updateTotals($projectId, $now);
+        } catch (PDOException $error) {
+            if ($inTransaction || ! ProjectDailyMetricModel::isDeadlock($error)) {
+                throw $error;
+            }
+            // The daily cron job recalculates metrics. The task has already been saved.
+            $this->logger->error('Project metrics deferred after a database deadlock for project '.(int) $projectId);
+        }
     }
 }

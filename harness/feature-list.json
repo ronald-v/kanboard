@@ -8,7 +8,7 @@
         "done",
         "validated"
     ],
-    "updatedAt": "2026-11-14T21:39:38-05:00",
+    "updatedAt": "2026-11-26T06:33:11-05:00",
     "activeFeatureId": null,
     "features": [
         {
@@ -746,7 +746,7 @@
         {
             "id": "F-012",
             "name": "Validación integrada y despliegue PHP",
-            "status": "blocked",
+            "status": "validated",
             "targetVersion": null,
             "description": "Validación integrada y despliegue PHP. Reutilizar capacidad nativa antes de extender.",
             "dependsOn": [
@@ -770,22 +770,22 @@
                         "harness/evidence/2026-11-13-f012-compatibilidad.md"
                     ],
                     "blockers": [],
-                    "nextAction": "Conservar destino informado y alcance de DEC-022."
+                    "nextAction": "Conservar staging en projecta.rvsoftware.site y producción en un dominio distinto, según DEC-035."
                 },
                 {
                     "id": "F-012-S2",
                     "name": "Realizar entregable y verificar criterios",
-                    "status": "blocked",
+                    "status": "validated",
                     "assignedAgent": "testing",
                     "agentNotes": "Solo ejecutar dentro de alcance autorizado.",
                     "evidence": [
                         "harness/evidence/2026-11-12-f012-preparacion.md",
-                        "harness/evidence/2026-11-13-f012-compatibilidad.md"
+                        "harness/evidence/2026-11-13-f012-compatibilidad.md",
+                        "harness/evidence/2026-11-26-f012-staging-hostinger.md",
+                        "harness/evidence/2026-11-26-f012-release-staging.md"
                     ],
-                    "blockers": [
-                        "Pendiente verificación en staging de Hostinger: PHP 8.5/SAPI/extensiones efectivos, servidor de origen, reglas HTTP y recuperación allí. El dominio responde con cabecera PHP/8.3.36; no se recibió acceso ni alcance de despliegue. Responsable Ronnie para habilitar el entorno, agente para comprobarlo."
-                    ],
-                    "nextAction": "Verificar con el artefacto en staging de projecta.rvsoftware.site PHP efectivo, extensiones, protección HTTP y recuperación; producción requiere su autorización separada."
+                    "blockers": [],
+                    "nextAction": "Conservar el respaldo verificado y el ZIP probado en staging."
                 }
             ],
             "relatedPrompts": [
@@ -812,13 +812,13 @@
             "evidence": [
                 "harness/evidence/2026-11-12-f012-preparacion.md",
                 "harness/evidence/2026-11-13-f012-compatibilidad.md",
-                "harness/evidence/2026-11-14-f012-arranque-local.md"
+                "harness/evidence/2026-11-14-f012-arranque-local.md",
+                "harness/evidence/2026-11-26-f012-staging-hostinger.md",
+                "harness/evidence/2026-11-26-f012-release-staging.md"
             ],
-            "blockers": [
-                "Pendiente verificación en staging de Hostinger: PHP 8.5/SAPI/extensiones efectivos, servidor de origen, reglas HTTP y recuperación allí. El dominio responde con cabecera PHP/8.3.36; no se recibió acceso ni alcance de despliegue. Responsable Ronnie para habilitar el entorno, agente para comprobarlo."
-            ],
-            "nextAction": "Verificar con el artefacto en staging de projecta.rvsoftware.site PHP efectivo, extensiones, protección HTTP y recuperación; producción requiere su autorización separada.",
-            "notes": "DEC-022: destino PHP 8.5/MariaDB 11.8.9-MariaDB-log recibido. Compatibilidad local ensayada: 36 tests/203 aserciones del plugin, suite nativa PHP 8.5, concurrencia HTTP y restauración real del ZIP en MariaDB pasan. Pendiente entorno efectivo de Hostinger; sin despliegue. DEC-024: usuario eligió MariaDB de config local; nuevo lanzador y login HTTP 200 comprobados, esquema nativo 139/plugin 6. Hosting/SAPI pendiente.",
+            "blockers": [],
+            "nextAction": "Identificar el dominio distinto de producción y confirmar autorización vigente antes de publicar.",
+            "notes": "DEC-036: corrección de concurrencia validada localmente (7/7 flujos, cero interbloqueos). Respaldo, restauración y reversión sintéticas comprobados en Hostinger. ZIP exacto desplegado en staging y comprobado por SSH y HTTPS. Sin revisión independiente. Producción es un destino separado.",
             "suspensionApproval": null
         },
         {

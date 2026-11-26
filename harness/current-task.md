@@ -1,3 +1,34 @@
+# F-012 · Entrega validada en staging · 2026-11-26T06:33:11-05:00
+
+Sin feature activa. Desplegado en `projecta.rvsoftware.site` por SSH con
+respaldo privado comprobado, recuperación sintética y prueba de reversión.
+Los 3.846 hashes del sitio coinciden con el ZIP corregido. Login y metadatos
+OAuth públicos pasan y las rutas privadas comprobadas devuelven 403.
+El benchmark local aprobó 7/7 flujos, cero interbloqueos y `createTask`
+170,48 ms p95. ZIP `.runtime/releases/projecta-0.2.0-preview-c7828f6461b2.zip`.
+[Evidencia](evidence/2026-11-26-f012-release-staging.md). DEC-036.
+Siguiente: identificar destino de producción y confirmar su autorización.
+
+---
+
+# F-012 · Acceso SSH a staging comprobado · 2026-11-26T06:09:14-05:00
+
+Sin feature activa. DEC-035 autoriza el ensayo en `projecta.rvsoftware.site`.
+PHP 8.5.13, extensiones y HTTPS comprobados mediante el conector. El sitio ya
+ejecuta Projecta con el manifiesto anterior. SSH con clave pública y verificación
+estricta del servidor funciona. F-012 conserva pendientes de respaldo, instalación
+aislada, cuotas y recuperación en Hostinger. No hay respaldo comprobado aún.
+El dominio de producción es distinto y sigue por identificar.
+
+ZIP local verificado: `.runtime/releases/projecta-0.2.0-preview-1e5ccd588f33.zip`.
+SHA-256 `df29e83fd64e48b65371a32287932c4745e9782d20f6087e3be9e7710946a872`.
+SQLite 152/561, MariaDB 64/349, pruebas F-020 y revisión local de login/MFA pasan.
+El benchmark de salida falló en `createTask` con seis interbloqueos en
+`project_daily_column_stats` durante la repetición diagnóstica. Sin p95 válido.
+[Evidencia y siguiente paso](evidence/2026-11-26-f012-staging-hostinger.md).
+
+---
+
 # F-020 - Correccion de empaquetado verificada - 2026-11-14T21:39:38-05:00
 
 Sin feature activa. F-020 validated: metadata Git del paquete raiz Composer
