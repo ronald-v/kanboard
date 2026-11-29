@@ -1,5 +1,11 @@
 # Despliegue PHP y recuperación
 
+El 2026-11-26 F-012 quedó validada en `projecta.rvsoftware.site` como staging.
+El ensayo comprobó PHP 8.5.13, MariaDB 11.8.9, respaldo, restauración sintética,
+reversión y el ZIP publicado. Las anotaciones históricas de bloqueo describen
+las verificaciones previas de noviembre. Producción tiene un destino separado.
+[Evidencia vigente de staging](../evidence/2026-11-26-f012-release-staging.md).
+
 ## Gate obligatorio F-020
 
 Build-Release exige --security-evidence con resultados locales vigentes (<24h),
