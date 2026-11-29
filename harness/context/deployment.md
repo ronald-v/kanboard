@@ -1,5 +1,16 @@
 # Despliegue PHP y recuperación
 
+## Preparación Projecta 0.2.0
+La [integración](../evidence/2026-11-14-projecta-integracion.md) identifica el ZIP
+exacto y su hash, con restauración sintética comprobada. Build-Release.py
+--working-tree genera un preview de fuentes revisadas y dependencias MCP fijadas;
+no es un commit publicado ni una autorización productiva. Incluye mcp/vendor
+sin documentación/pruebas de dependencias y conserva licencias.
+Respaldar PROJECTA_KEY, RSA/OAuth, configuración, base y adjuntos conjuntamente;
+revertir código no revierte migraciones 7..9. Configurar carpeta MCP privada fuera
+del document root conforme a [MCP](../../mcp/README.md). F-012 sigue bloqueada
+hasta verificar servidor y recuperación efectivos en Hostinger.
+
 ## Destino informado el 2026-11-13
 
 Ronnie indicó PHP 8.5 y MariaDB 11.8.9-MariaDB-log en Hostinger, dominio ya creado
@@ -30,9 +41,10 @@ por esta entrega. Producción requiere alcance y autorización vigentes.
 4. Artefacto reproducible con código, plugin, assets, vendor/libs necesarios y
    licencias; manifiesto con commit/versiones y checksum. No incluir AGENTS.md,
    harness/, .git, tests/, evidencias, configs locales, dumps ni backups.
-5. Revisar .gitattributes y Makefile: git archive actual NO excluye todavía el
-   harness ni AGENTS.md. Antes de release añadir exclusiones explícitas y verificar
-   contenido real del ZIP; no declarar seguro el empaquetado existente.
+5. .gitattributes ya excluye harness/AGENTS.md y recursos privados desde F-012.
+   Build-Release.py comprueba el contenido del ZIP y genera manifiesto; las pruebas
+   de recuperación local están en evidencia F-012. Revalidar el artefacto exacto
+   antes de cada entrega; las exclusiones por sí solas no prueban seguridad HTTP.
 6. Proteger configuración, datos y copias mediante reglas del servidor real o
    ubicación no pública compatible; no confiar en .gitignore. data/.htaccess e IIS
    son defensas presentes, no prueba del servidor de Hostinger.

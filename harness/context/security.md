@@ -1,5 +1,13 @@
 # Seguridad y permisos
 
+## Política vigente Projecta
+F-014 exige contraseña y TOTP para todos, recuperación de un solo uso, límites
+atómicos y sesiones acotadas. F-017/F-018 usan credenciales individuales/OAuth
+revocables con scopes y permisos por objeto. [Operación y recuperación](../../plugins/RvSoftware/PROJECTA.md).
+[Pruebas controladas y límites](../evidence/2026-11-14-projecta-integracion.md)
+reemplazan el diagnóstico inicial de ausencia de pruebas dinámicas; no constituyen
+una auditoría exhaustiva ni certificación de seguridad del hosting.
+
 ## Base inspeccionada
 AuthenticationProvider configura autenticación y ACL de aplicación/proyecto/API.
 Role define app-admin/app-manager/app-user y project-manager/member/viewer.
@@ -12,6 +20,14 @@ SubtaskStatusController usa comprobación CSRF para cambio de estado y timer;
 API tiene autorización propia en app/Api/Authorization. Usar mecanismos existentes
 según entrada; no asumir que todo método nuevo queda protegido automáticamente.
 Response conserva CSP; plantillas deben escapar contenido. No reemplazar autenticación.
+
+## Capacidades nativas para evaluar, no reemplazar por suposición
+Existen app/Auth/TotpAuth.php y tests/units/Auth/TotpAuthTest.php; config.default.php
+declara TOTP_ISSUER y umbrales BRUTEFORCE_CAPTCHA/LOCKDOWN/DURATION. Esto acredita
+presencia de implementación, no una política activa ni protección suficiente en
+el entorno. Antes de extender autenticación revisar cobertura, sesiones, recuperación,
+alcance en API y pruebas reales. Una base abierta permite inspección; no demuestra
+por sí sola que el login sea vulnerable. Guía dinámica en pentesting.md.
 
 ## Revisión por feature
 - Autorización por objeto real y acción, incluido acceso directo, API y exportación.

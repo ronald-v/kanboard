@@ -1,5 +1,18 @@
 # Pruebas y comandos reales
 
+## Perfil Projecta 0.2.0
+ProjectaEnvironment.ps1 usa PHP portable 8.5, copia .runtime/projecta/app sin
+configuración privada y MariaDB sintética loopback 13318/kanboard_compat_http.
+Prepare-ProjectaSandbox.py copia fuentes sin data/config.php. Los fixtures tienen
+guardas de destino; no ejecutar sobre la configuración del usuario. El perfil
+activa extensiones solo para su proceso. -Native deshabilita plugins e incorpora LDAP.
+Las unitarias SQLite siguen usando :memory: y autoload .runtime/vendor/autoload.php;
+las unitarias MySQL usan kanboard_unit_test reservado. Los scripts Projecta-* de
+fixtures alteran sintéticos y algunos reinician MFA; respetar su orden descrito
+en la [integración](../evidence/2026-11-14-projecta-integracion.md).
+API/MCP ya no aceptan la contraseña/token global usados por scripts HTTP históricos.
+No arrancar la copia real para intentar reproducir esas pruebas.
+
 ## Desarrollo con la configuración MariaDB del usuario
 
 `Start-LocalServer.ps1` carga `data/config.php`/`config.php` nativos y arranca en
@@ -67,15 +80,16 @@ HTTP de integración: servidores 18005 con plugin y 18006 sin él, luego
 MySQL no es necesario para esta línea base; sí se requiere validación en el motor
 objetivo antes de una entrega que lo use. Resultados reales en evidence/.
 
-## Línea base
+## Línea base histórica del 2026-11-11
 Ver [evidencia](../evidence/2026-11-11-baseline.md). PHP 8.3.27, Composer 2.8.12.
 composer validate retorna 0 con advertencias por versiones exactas; check-platform-reqs
 --lock retorna 2 por GD ausente. PDO::getAvailableDrivers devuelve []. PHPUnit no
 está instalado: comando de pruebas retorna 1 antes de ejecutar casos.
 13 archivos seleccionados pasaron php -l en diagnóstico; no es una suite funcional.
 
-## Comandos
-Desde raíz; indicar siempre ejecutado/no ejecutado y destino.
+## Comandos del diagnóstico inicial (histórico)
+No son disponibilidad actual ni instrucciones para usar vendor/bin sobre una base real.
+Usar los runners aislados descritos arriba. Desde raíz, registrar destino y resultado nuevo.
 
 | Comando | Estado / requisito |
 | --- | --- |
@@ -106,7 +120,7 @@ independientes: un test secuencial no la demuestra. Comparar plugin deshabilitad
 en una copia limpia cuando ayude a aislar un fallo. No conectar a bases reales.
 Ejecutar pruebas relevantes una vez y repetir solo por cambios o fallos nuevos.
 
-## Dashboard: protocolo pendiente
+## Dashboard: protocolo histórico del incidente excluido por DEC-007
 Registrar versión/URL sin secretos, usuario/rol sintético, ruta y datos previos.
 Pasos: login, pulsar Dashboard desde origen reportado, observar URL, estado HTTP,
 redirecciones y respuesta; revisar consola y logs pertinentes depurados.
